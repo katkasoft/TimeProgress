@@ -1,0 +1,60 @@
+body {
+    background-color: #1a1a1a;
+    color: #f0f0f0;
+    font-family: 'Courier New', monospace;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    margin: 0;
+}
+
+#app {
+    background: #2d2d2d;
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.5);
+    width: 350px;
+    text-align: center;
+}
+
+input {
+    display: block;
+    width: 90%;
+    margin: 10px auto;
+    padding: 8px;
+    background: #3d3d3d;
+    border: 1px solid #555;
+    color: white;
+}
+
+button {
+    background: #4caf50;
+    border: none;
+    padding: 10px 20px;
+    color: white;
+    cursor: pointer;
+    font-weight: bold;
+    margin-top: 10px;
+}
+
+button:hover {
+    background: #45a049;
+}
+
+#progressbar {
+    height: 25px;
+    width: 100%;
+    background: #444;
+    margin-top: 20px;
+    border-radius: 5px;
+    overflow: hidden;
+    border: 1px solid #666;
+}
+
+#fill {
+    height: 100%;
+    background: #4caf50;
+    width: 0%;
+    transition: width 0.5s ease;
+}
