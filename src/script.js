@@ -4,11 +4,24 @@ document.addEventListener("DOMContentLoaded", () => {
     const count = document.getElementById("count");
     const fill = document.getElementById("fill");
     const percentageText = document.getElementById("percentage");
+    const formatInput = document.getElementById("format");
     const today = new Date();
     const yyyy = today.getFullYear();
-    const mm = String(today.getMonth() + 1).padStart(2, '0');
-    const dd = String(today.getDate()).padStart(2, '0');    
-    fromForm.value = `${yyyy}-${mm}-${dd}`;
+    const mths = String(today.getMonth() + 1).padStart(2, '0');
+    const dd = String(today.getDate()).padStart(2, '0');   
+    const hh = String(today.getHours()).padStart(2, '0'); 
+    const mins = String(today.getMinutes()).padStart(2, '0');;
+    fromForm.value = `${yyyy}-${mths}-${dd}`;
+    formatInput.addEventListener('change', () => {
+        const format = formatInput.value;
+        if (format == "ymd") {
+            fromForm.value = `${yyyy}-${mths}-${dd}`;
+        } else if (format == "mdh") {
+            fromForm.value = `${mths}-${dd}-${hh}`;
+        } else if (format == "dhm") {
+            fromForm.value = `${dd}-${hh}-${mins}`;
+        }
+    })
     count.addEventListener('click', () => {
         const from = fromForm.value.trim();
         const to = toForm.value.trim()

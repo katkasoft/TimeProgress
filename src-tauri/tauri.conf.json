@@ -11,8 +11,8 @@
     "windows": [
       {
         "title": "timeprogress",
-        "width": 500,
-        "height": 400
+        "width": 450,
+        "height": 475
       }
     ],
     "security": {
