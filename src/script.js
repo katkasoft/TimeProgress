@@ -3,6 +3,7 @@ document.addEventListener("DOMContentLoaded", () => {
     const toForm = document.getElementById("to");
     const count = document.getElementById("count");
     const fill = document.getElementById("fill");
+    const percentageText = document.getElementById("percentage");
     const today = new Date();
     const yyyy = today.getFullYear();
     const mm = String(today.getMonth() + 1).padStart(2, '0');
@@ -25,5 +26,6 @@ document.addEventListener("DOMContentLoaded", () => {
         let progress = (elapsed / totalTime) * 100;
         progress = Math.min(100, Math.max(0, progress));
         fill.style.width = progress + '%';
+        percentageText.textContent = progress.toFixed(1) + '%';
     })
 })
