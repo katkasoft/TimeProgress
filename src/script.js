@@ -4,7 +4,8 @@ document.addEventListener("DOMContentLoaded", () => {
     const count = document.getElementById("count");
     const fill = document.getElementById("fill");
     const percentageText = document.getElementById("percentage");
-    const formatInput = document.getElementById("format");    
+    const formatInput = document.getElementById("format");
+    const leftSpan = document.getElementById("left");
     const today = new Date();
     const yyyy = today.getFullYear();
     const mths = String(today.getMonth() + 1).padStart(2, '0');
@@ -63,5 +64,31 @@ document.addEventListener("DOMContentLoaded", () => {
         progress = Math.min(100, Math.max(0, progress));
         fill.style.width = progress + '%';
         percentageText.textContent = progress.toFixed(1) + '%';
+        let diff = end - now;
+        if (diff < 0) diff = 0;
+        const totalMin = Math.floor(diff / (1000 * 60));
+        const totalHour = Math.floor(totalMin / 60);
+        const totalDay = Math.floor(totalHour / 24);
+        if (format === "ymd") {
+            const years = Math.floor(totalDay / 365);
+            const remDaysAfterYears = totalDay % 365;
+            const months = Math.floor(remDaysAfterYears / 30);
+            const remDaysAfterMonths = remDaysAfterYears % 30;
+            const weeks = Math.floor(remDaysAfterMonths / 7);
+            const days = remDaysAfterMonths % 7;
+            leftSpan.textContent = `${years}y ${months}m ${weeks}w ${days}d`;
+        } else if (format === "mdh") {
+            const months = Math.floor(totalDay / 30);
+            const remDaysAfterMonths = totalDay % 30;
+            const weeks = Math.floor(remDaysAfterMonths / 7);
+            const days = remDaysAfterMonths % 7;
+            const hours = totalHour % 24;
+            leftSpan.textContent = `${months}m ${weeks}w ${days}d ${hours}h`;
+        } else if (format === "dhm") {
+            const days = totalDay;
+            const hours = totalHour % 24;
+            const minutes = totalMin % 60;
+            leftSpan.textContent = `${days}d ${hours}h ${minutes}m`;
+        }
     });
 });

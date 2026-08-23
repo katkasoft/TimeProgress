@@ -97,3 +97,16 @@ select:focus {
     outline: none;
     border-color: #4caf50;
 }
+
+#leftText {
+    margin-top: 15px;
+    font-size: 14px;
+    color: #bbb;
+    text-align: center;
+}
+
+#left {
+    color: #4caf50;
+    font-size: 18px;
+    font-weight: bold;
+}
